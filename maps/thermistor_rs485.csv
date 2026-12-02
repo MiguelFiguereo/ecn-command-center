@@ -1,0 +1,26 @@
+# name: RS485 Temperature/Humidity Sensor
+# brand: Generic
+# model: RS485 Thermistor (Modbus RTU)
+#
+# Ecosuite map format. Lines starting with "# key: value" are metadata (name, brand, model).
+# The FIRST row is the probe: a device only matches this map if that row reads OK and is
+# inside its min/max. Put a row with a tight range first so other devices don't match.
+#
+# type     : holding | input | coil | discrete
+# datatype : u16 s16 u32 s32 f32 ascii hex bool   (32-bit = big-endian word order)
+# count    : registers (bits for coil/discrete); blank = size of the datatype, needed for ascii
+# scale    : multiplier applied to numeric values
+# unit     : C or F get converted by the TUI (key u); anything else is shown as-is
+# access   : R (default) or RW. RW rows can be edited from the DEVICE DETAIL pane (Tab, select, Enter).
+#            Only holding registers and coils can be RW (input/discrete are read-only by protocol).
+#            Writes use FC06 (one register), FC16 (several) or FC05 (coil), then read back to verify.
+# role     : brand | model | serial | firmware  -> fills the device identity
+# min,max  : plausible range; outside it the value is flagged, and writes outside it are refused
+# enum     : raw=label;raw=label  (applied to the raw value; the label can be typed when writing)
+name,register,type,datatype,count,scale,unit,access,role,min,max,enum,description
+humidity,0x0000,holding,s16,1,0.1,%RH,R,,0,100,,Relative humidity
+temperature,0x0001,holding,s16,1,0.1,C,R,,-40,125,,Temperature (negative = two's complement)
+slave_id,0x07D0,holding,u16,1,1,,RW,,1,254,,Modbus slave ID
+baud_rate,0x07D1,holding,u16,1,1,,RW,,,,0=2400;1=4800;2=9600,Serial speed
+temp_calibration,0x0050,holding,s16,1,0.1,C,RW,,,,,Temperature calibration offset
+hum_calibration,0x0051,holding,s16,1,0.1,%RH,RW,,,,,Humidity calibration offset

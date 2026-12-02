@@ -1,0 +1,11 @@
+# name: Monigear MN-NHTM/WTHM Temperature/Humidity
+# brand: Monigear
+# model: MN-NHTM/WTHM
+#
+# Source: https://www.monigear.com/en/techdoc/monigear-modbus-guide.html
+# Modbus TCP (port 502, disabled by default; enable it in the device's basic settings). Read-only.
+# Uses FC04 integer registers (needs firmware dated after 2026/01/17). Verified on a real unit: answers at unit id 1
+# (and 0/255). The FC03 float registers (0x0000/0x0002) are not mapped: the unit sends the two words swapped.
+name,register,type,datatype,count,scale,unit,access,role,min,max,enum,description
+temperature,0x0000,input,s16,1,0.1,C,R,,-30,85,,Temperature (30001)
+humidity,0x0001,input,u16,1,1,%RH,R,,0,100,,Relative humidity (30002)

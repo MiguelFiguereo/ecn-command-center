@@ -1,0 +1,25 @@
+# name: Sonbest SM7820B Temperature/Humidity
+# brand: Sonbest
+# model: SM7820B
+#
+# Source: SM7820B User Manual, "Communication Protocol" (Shanghai Sonbest Industrial Co., Ltd).
+# Modbus RTU, default 9600 8N1, default address 1. Data magnification is 100, so scale is 0.01.
+# The manual lists 0~65535 for temperature/humidity; temperature is read as signed (s16) so below-zero values
+# (two's complement) do not show as 65xxx. The probe row range is a plausibility guess, not from the manual.
+#
+# role=address : after writing it the device answers from the NEW address (manual: "02 06 00 66 00 02 E8 27").
+# role=baud    : after writing it the device stops answering at the old speed; the TUI switches its own baud to match.
+# Manual section 3: reading 0x0066 with the general address 250 (0xFA) returns the real address of a lone device.
+# The correction registers start at 0x006B (first parameter = temperature); the humidity one at 0x006C follows the
+# manual's "other parameters work the same way" and is NOT confirmed. Correction range is +-1000 (= +-10.00).
+name,register,type,datatype,count,scale,unit,access,role,min,max,enum,description
+temperature,0x0000,holding,s16,1,0.01,C,R,,-50,150,,Temperature (40001)
+humidity,0x0001,holding,u16,1,0.01,%RH,R,,0,100,,Relative humidity (40002)
+model_code,0x0064,holding,u16,1,1,,RW,,0,65535,,Model code (40101); 7820 on SM7820
+measuring_points,0x0065,holding,u16,1,1,,RW,,1,20,,Total number of measuring points (40102)
+device_address,0x0066,holding,u16,1,1,,RW,address,1,249,,Modbus device address (40103). Takes effect immediately
+baud_rate,0x0067,holding,u16,1,1,,RW,baud,1,6,1=2400;2=4800;3=9600;4=19200;5=38400;6=115200,Baud rate code (40104). Takes effect immediately
+comm_mode,0x0068,holding,u16,1,1,,RW,,1,4,,Communication mode 1-4 (40105)
+protocol_type,0x0069,holding,u16,1,1,,RW,,1,10,,Protocol type 1-10 (40106)
+temp_correction,0x006B,holding,s16,1,0.01,C,RW,,-10,10,,Temperature correction added to the reading (+-1000 raw)
+hum_correction,0x006C,holding,s16,1,0.01,%RH,RW,,-10,10,,Humidity correction (register assumed from the manual)
