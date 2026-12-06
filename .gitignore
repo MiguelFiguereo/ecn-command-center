@@ -31,3 +31,6 @@ test.file
 
 # web platform database (tokens, scan history)
 web/data/
+
+# device maps: kept in a separate repo
+/maps/*
